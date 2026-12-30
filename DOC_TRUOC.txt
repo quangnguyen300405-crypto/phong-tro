@@ -1,0 +1,61 @@
+﻿NHÓM 12  |  BẢN GỬI NHÓM  |  PHÂN CÔNG
+
+TV1 – Quang – Quản lý phòng trọ
+  PnlPhong.java và PnlPhong.form
+  Thêm, sửa, xóa, tìm theo tên, làm mới và hiện tất cả phòng.
+  Trạng thái phòng được lấy từ hợp đồng chưa kết thúc.
+
+TV2 – Tú – Quản lý người thuê
+  PnlNguoiThue.java, PnlNguoiThue.form và NguoiThueDAO.java
+  Thêm, sửa, xóa, làm mới, hiện tất cả và tìm theo tên, CCCD hoặc điện thoại.
+
+TV3 – Hợp đồng – PnlHopDong.java
+TV4 – Điện nước – PnlDienNuoc.java
+TV5 – Hóa đơn – PnlHoaDon.java
+
+Đăng nhập, đăng xuất, chuyển trang, TV1 và TV2 đã có code xử lý.
+TV3, TV4, TV5 đang có giao diện mẫu. Tìm GiaoDien.chuaLam để xem các nút cần làm.
+Mỗi bạn giải nén một bản riêng. SQL Server trên các máy không tự đồng bộ.
+
+1. MỞ CHƯƠNG TRÌNH
+- Giải nén toàn bộ ZIP. Mở thư mục có pom.xml và Chay.cmd.
+- Cần JDK 17 trở lên và SQL Server. Bản này có sẵn thư viện JDBC cho Windows 64 bit.
+- Nếu máy đã có QuanLyPhongTro_Nhom12_Demo, bỏ qua bước tạo dữ liệu.
+- Trên máy mới, mở SQL Server Management Studio (SSMS), kết nối SQL Server.
+  Mở sql\TaoCSDL.sql rồi nhấn F5 một lần để tạo bảng và dữ liệu mẫu.
+- Mở Chay.cmd hoặc vào NetBeans > File > Open Project, chọn thư mục có pom.xml rồi nhấn F6.
+- Tên đăng nhập là admin. Mật khẩu là 1. Chỉ dùng tài khoản mẫu vì mật khẩu lưu trực tiếp.
+
+Chỉ thử với dữ liệu giả. Hai bản dùng chung database demo nếu chạy mặc định trên cùng máy.
+
+2. THỬ QUẢN LÝ PHÒNG TRỌ – QUANG
+- Chọn 01 Phòng trọ. Thêm một phòng chưa có trong danh sách, ví dụ P301, giá 2000000.
+- Tìm 301, chọn đúng dòng, đổi giá thành 2200000 rồi bấm Sửa.
+- Bấm Hiện tất cả. Nếu muốn xóa, chỉ chọn phòng vừa tạo và kiểm tra tên trước khi xác nhận.
+- Mã phòng do SQL Server tự tạo. Tên phòng có thể đổi, mã vẫn giữ nguyên.
+- Phòng trống vẫn có thể có hợp đồng cũ. SQL Server chặn xóa để giữ lịch sử.
+
+3. THỬ QUẢN LÝ NGƯỜI THUÊ – TÚ
+- Sau khi đăng nhập, chọn 02 Người thuê.
+- Chỉ nhập dữ liệu giả. Thêm, Sửa, Xóa ghi vào SQL Server.
+- Bấm Làm mới. Nhập Nguyễn An, CCCD 000000000012, số điện thoại 0900000012,
+  địa chỉ Hà Nội. Bấm Thêm người thuê. Không cần hợp đồng.
+- Nếu CCCD đã có, đổi sang một số mẫu khác đủ 12 chữ số. Điện thoại cần 10 đến 15 chữ số.
+- Tìm bằng một phần tên, CCCD hoặc số điện thoại rồi bấm Tìm.
+- Chọn dòng vừa thêm, đổi địa chỉ thành Huế rồi bấm Sửa.
+- Hiện tất cả bỏ bộ lọc và tải lại bảng. Làm mới xóa các ô nhập, bỏ chọn và tải lại danh sách.
+- Xóa thử đúng hồ sơ vừa tạo. Kiểm tra tên và mã trước khi xác nhận.
+  SQL Server chặn xóa người đã có hợp đồng, kể cả hợp đồng cũ.
+
+4. NẾU KHÔNG CHẠY ĐƯỢC
+- Nếu Windows báo thiếu javac, kiểm tra JDK và PATH bằng lệnh javac -version.
+- Nếu lỗi kết nối, kiểm tra SQL Server đang chạy, TCP/IP và cổng máy mình.
+  Trong src\main\java\phongtro\KetNoi.java, cổng mặc định là 14333 trên máy cục bộ.
+  Ví dụ nếu SQL Server dùng cổng 1433 thì đổi 127.0.0.1:14333 thành 127.0.0.1:1433.
+  Mặc định dùng tài khoản Windows có quyền truy cập database demo.
+- Nếu NetBeans không nạp được thư viện, thử Chay.cmd. Giữ nguyên thư mục lib.
+
+5. GHÉP BÀI
+Mở Source Packages > phongtro. Dùng KetNoi.mo() để kết nối SQL Server.
+Gửi file .java, .form đã sửa và các lớp mới của phần mình. Giữ .form để mở tab Design.
+Không gửi thư mục target, mật khẩu thật hoặc dữ liệu cá nhân.
